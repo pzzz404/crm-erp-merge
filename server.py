@@ -15,6 +15,7 @@ API_BASE = 'https://test.ooobs.ru/api/v3'
 EMAIL = re.compile(r'[^\s@]+@[^\s@]+\.[^\s@]+')
 PHONE = re.compile(r'\+?[0-9\s().-]+')
 SOURCE_ORDER = ('crm', 'erp')
+MIN_CLIENT_AMOUNT = Decimal('200')
 
 
 def normalize_phone(value):
@@ -109,8 +110,10 @@ def merge_clients(data):
 
     clients = []
     for group in groups.values():
-        name = max(group, key=lambda record: record[2])[0]
         total = sum((record[1] for record in group), Decimal(0))
+        if total < MIN_CLIENT_AMOUNT:
+            continue
+        name = max(group, key=lambda record: record[2])[0]
         keys = set().union(*(record[4] for record in group)) - shared
         sources = {record[3] for record in group}
         clients.append({
