@@ -1,0 +1,11 @@
+run = "python3 server.py"
+entrypoint = "server.py"
+modules = ["python-3.12"]
+
+[[ports]]
+localPort = 8080
+externalPort = 80
+
+[deployment]
+run = ["python3", "server.py"]
+deploymentTarget = "autoscale"
